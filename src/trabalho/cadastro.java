@@ -13,16 +13,32 @@ System.out.print("Quantas pessoas quer cadastrar?:");
 int qtd = ler.nextInt();
 Pessoa[] pessoas= new Pessoa[qtd];
 
+
 for(int i=0;i<qtd;i++){
 
     System.out.print("Pessoa nº"+(i+1)+":\n");
     System.out.print("\n");
-    System.out.print("Nome:");
-    String nome = ler.next();
 
-    System.out.print("Sobrenome:");
-    String sobreNome=ler.next();
+    String nome, sobreNome;
 
+    while(true) {
+        System.out.print("Nome:");
+        nome = ler.next();
+
+        System.out.print("Sobrenome:");
+        sobreNome = ler.next();
+        if(nome.isEmpty() || sobreNome.isEmpty()){
+            System.out.print("Erro! Preencha os dois campos!.");
+        }else{
+
+        if(Pessoa.temNumero(nome, sobreNome)){
+            System.out.println("Nome ou sobrenome inválido! Digite novamente.");
+        }else{
+           break;
+        }
+        }
+
+    }
     int dia=0;
     int mes=0;
     int ano=0;
@@ -40,12 +56,13 @@ if(ValidaData.isDataValida(dia,mes,ano)){
 else{
     System.out.print("Data inválida! Digite novamente.\n");
 }
-
 }
+//limpando buffer
 ler.nextLine();
 
-int aux=1;
+
 //LEITURA E TRATAMENTO CPF
+   int aux=1;
    long cpfLong=0;
 
 while(aux!=0){
@@ -55,22 +72,34 @@ String cpfLimpo = CPF.replace(".","").replace("-","")
         .replace("/", "").trim();
 
 if(ValidaCpf.isCPF(cpfLimpo)){
-    //System.out.print(ValidaCpf.imprimeCPF(cpfLimpo));
-    //System.out.print("\n");
     cpfLong = Long.parseLong(cpfLimpo);
      aux=0;}
 else System.out.print("Erro! Digite um cpf válido\n");
-
-
     }
 
-    System.out.print("Peso:");
-    float peso= ler.nextFloat();
+float peso;
+while(true){
+    System.out.print("Peso(Ex:59,5):");
+    peso= ler.nextFloat();
 
-    System.out.print("Altura:");
-    float altura= ler.nextFloat();
+    if(20>peso || peso>250){
+        System.out.print("Erro! Digite um peso válido\n");
+    }else{
+        break;
+    }
+}
+float altura;
+while(true){
+    System.out.print("Altura(Ex:1,75):");
+    altura = ler.nextFloat();
+    if(1.0>=altura || altura>=2.50){
+        System.out.print("Erro! Digite um altura válida.\n");
+    }else{
+        break;
+    }
+
+}
     System.out.print("-------------------------\n");
-
     pessoas[i] = new Pessoa(nome, sobreNome, dia, mes, ano, cpfLong, peso, altura);
 }
 

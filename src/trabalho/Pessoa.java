@@ -63,5 +63,21 @@ public void setAltura(float altura){this.altura=altura;}
 
 
 public static int totalPessoa(){
+
     return totalPessoa;
-}}
+}
+
+
+public static boolean temNumero(String nome, String sobreNome){
+    String aux= nome+sobreNome;
+    for(int i=0; i<=aux.length()-1;i++) {
+        char letra = aux.charAt(i);
+        if (Character.isDigit(letra)) {
+           return true;
+        }
+    }
+    return false;
+}
+
+
+}
